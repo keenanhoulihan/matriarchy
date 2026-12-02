@@ -1,0 +1,36 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props { work: CollectionEntry<'works'>; }
+const { work } = Astro.props;
+const d = work.data;
+const { Content } = await render(work);
+const full = await getImage({ src: d.image, width: 2000, format: 'webp' });
+const metaLine = [d.dims, d.dedication].filter(Boolean).join(' · ');
+---
+<article class="work reveal" id={work.id}>
+  <figure>
+    <a class="frame" href={full.src} data-lightbox data-full={full.src} data-alt={d.alt} data-title={d.title} data-meta={metaLine}>
+      <Image src={d.image} alt={d.alt} widths={[600, 900, 1400]} sizes="(max-width: 900px) 100vw, 860px" loading="lazy" />
+      <span class="zoom-hint" aria-hidden="true">View larger</span>
+    </a>
+    <figcaption>
+      <div>
+        {d.number && <p class="no">No. {d.number}</p>}
+        <h3>{d.title}</h3>
+        {d.translation && <p class="translation">({d.translation}){d.colorway && <> · {d.colorway}</>}</p>}
+        {!d.translation && d.colorway && <p class="translation">{d.colorway}</p>}
+        {d.subtitle && <p class="subtitle">Subtitle: {d.subtitle}</p>}
+      </div>
+      {d.swatch && <span class="swatch" style={`background:${d.swatch}`} title={d.colorway} aria-label={`Colorway: ${d.colorway}`}></span>}
+      <div class="meta">
+        {d.subject && <p>{d.subject}</p>}
+        {d.dims && <p class="dims">{d.dims}</p>}
+        <Content />
+        {d.dedication && <p class="dedication">{d.dedication}</p>}
+        {d.detailsComingSoon && <p class="pending">Title and description coming soon.</p>}
+      </div>
+    </figcaption>
+  </figure>
+</article>

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+const series = (await getCollection('series')).sort((a, b) => a.data.order - b.data.order);
+const works = await getCollection('works');
+const groups = await Promise.all(
+  series.map(async (s) => {
+    const list = works.filter((w) => w.data.series === s.id).sort((a, b) => a.data.order - b.data.order);
+    const items = await Promise.all(list.map(async (w) => ({ w, full: await getImage({ src: w.data.image, width: 2000, format: 'webp' }) })));
+    return { s, items };
+  }),
+);
+---
+<Base title="Catalog">
+  <section class="page-head">
+    <div class="shell">
+      <p class="section-label">Catalog</p>
+      <h1 class="page-title">Catalog of Works</h1>
+      <p class="page-sub">Every piece, by series. For availability, <a href="/contact">contact Sara</a>.</p>
+    </div>
+  </section>
+  {groups.filter((g) => g.items.length).map(({ s, items }) => (
+    <section class="catalog">
+      <div class="shell">
+        <h2 class="catalog-series"><a href={`/${s.id}`}>{s.data.title}</a></h2>
+        <ul class="catalog-grid" data-lightbox-group>
+          {items.map(({ w, full }) => (
+            <li>
+              <a href={full.src} data-lightbox data-full={full.src} data-alt={w.data.alt} data-title={w.data.title} data-meta={[w.data.dims, w.data.dedication].filter(Boolean).join(' · ')}>
+                <Image src={w.data.image} alt={w.data.alt} widths={[400, 700]} sizes="(max-width: 640px) 50vw, 300px" loading="lazy" />
+              </a>
+              <p class="c-title">{w.data.title}</p>
+              {w.data.dims && <p class="c-dims">{w.data.dims}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</Base>

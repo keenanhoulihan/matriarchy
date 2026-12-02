@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { getEntry, render } from 'astro:content';
+const about = (await getEntry('pages', 'about'))!;
+const { Content } = await render(about);
+const d = about.data;
+---
+<Base title="About the Artist">
+  <section class="page-head">
+    <div class="shell"><p class="section-label">About the Artist</p></div>
+  </section>
+  <section class="about">
+    <div class="shell">
+      <div class="artist">
+        {d.portrait && (
+          <figure class="portrait">
+            <Image src={d.portrait} alt={`Portrait of ${d.name}`} widths={[400, 800]} sizes="(max-width: 760px) 340px, 380px" />
+            <figcaption>{d.name}</figcaption>
+          </figure>
+        )}
+        <div class="about-text">
+          <div class="intro">
+            <h1>{d.name}</h1>
+            {d.credentials && <p class="creds">{d.credentials}</p>}
+            {d.roles && <p class="roles">{d.roles}</p>}
+          </div>
+          <div class="bio"><Content /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

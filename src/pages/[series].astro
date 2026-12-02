@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Work from '../components/Work.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const series = await getCollection('series');
+  return series.map((s) => ({ params: { series: s.id }, props: { entry: s } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const hasStatement = Boolean(entry.body?.trim());
+const works = (await getCollection('works', (w) => w.data.series === entry.id)).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={entry.data.title}>
+  <section class="page-head">
+    <div class="shell">
+      <p class="section-label">Series</p>
+      <h1 class="page-title">{entry.data.title}</h1>
+      {works.length > 0 && <p class="page-sub">{works.length} works · tap any piece to view it larger</p>}
+    </div>
+  </section>
+
+  {hasStatement && (
+    <section class="statement">
+      <div class="shell">
+        <div class="prose reveal"><Content /></div>
+      </div>
+    </section>
+  )}
+
+  {works.length > 0 ? (
+    <section class="gallery">
+      <div class="shell" data-lightbox-group>
+        <p class="section-label">Gallery</p>
+        {works.map((w) => <Work work={w} />)}
+      </div>
+    </section>
+  ) : (
+    <section class="coming-soon">
+      <div class="shell">
+        <div class="rule" aria-hidden="true"></div>
+        <p>New work from this series is on its way.</p>
+        <p class="muted">Check back soon, or <a href="/contact">reach out to Sara</a> to hear more.</p>
+      </div>
+    </section>
+  )}
+</Base>

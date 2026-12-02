@@ -1,0 +1,36 @@
+---
+import { getNavItems } from '../lib/nav';
+const items = await getNavItems();
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="site-nav">
+  <div class="bar">
+    <a class="brand" href="/">Sara A. Houlihan</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
+      <span class="menu-label">Menu</span>
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+  <nav id="nav-links" aria-label="Site">
+    <ul>
+      {items.map((i) => (
+        <li>
+          <a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const header = document.querySelector('.site-nav')!;
+  btn.addEventListener('click', () => {
+    const open = header.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    document.documentElement.classList.toggle('nav-open', open);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('open')) btn.click();
+  });
+</script>

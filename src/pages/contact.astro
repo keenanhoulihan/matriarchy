@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+const page = (await getEntry('pages', 'contact'))!;
+const { Content } = await render(page);
+const d = page.data;
+---
+<Base title="Contact the Artist">
+  <section class="page-head">
+    <div class="shell">
+      <p class="section-label">Contact the Artist</p>
+      <h1 class="page-title">Let’s talk</h1>
+    </div>
+  </section>
+  <section class="contact">
+    <div class="shell">
+      <div class="contact-card">
+        <div class="rule" aria-hidden="true"></div>
+        <div class="lead"><Content /></div>
+        {d.email && <a class="email" href={`mailto:${d.email}`}>{d.email}</a>}
+        <div class="actions">
+          {d.email && <a class="pill solid" href={`mailto:${d.email}?subject=${encodeURIComponent('Hello from sara-houlihan.com')}`}>Email Sara</a>}
+          {d.linkedin && <a class="pill line" href={d.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

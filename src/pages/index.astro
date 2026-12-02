@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+
+const works = (await getCollection('works')).sort((a, b) => a.data.order - b.data.order);
+const slides = await Promise.all(works.map((w) => getImage({ src: w.data.image, width: 1400, format: 'webp', quality: 70 })));
+const welcome = (await getEntry('pages', 'welcome'))!;
+const { Content } = await render(welcome);
+
+// Each slide shows ~5s, crossfading into the next.
+const per = 5;
+const total = slides.length * per;
+const slot = 100 / slides.length;
+const keyframes = `@keyframes heroFade{0%{opacity:0}${(slot * 0.3).toFixed(2)}%{opacity:.85}${slot.toFixed(2)}%{opacity:.85}${(slot * 1.3).toFixed(2)}%{opacity:0}100%{opacity:0}}`;
+---
+<Base>
+  <style set:html={keyframes}></style>
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      {slides.map((s, i) => (
+        <div class="hero-bg-layer" style={`background-image:url(${s.src});animation-duration:${total}s;animation-delay:${i * per - per * 0.3}s`}></div>
+      ))}
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1>Sara A. Houlihan</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="byline">Artist · Nurse · Writer · Mom</p>
+    </div>
+  </header>
+
+  <section class="welcome">
+    <div class="shell">
+      <div class="prose welcome-text reveal">
+        <Content />
+      </div>
+      <p class="explore reveal"><a class="pill solid" href="/thematriarchyisstrong">Explore #TheMatriarchyIsStrong</a></p>
+    </div>
+  </section>
+</Base>
