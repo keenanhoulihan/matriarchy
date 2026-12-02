@@ -1,6 +1,6 @@
 ---
 title: "Power Couples are Matriarchy"
-series: thematriarchyisstrong
+series: src/content/series/thematriarchyisstrong.md
 order: 6
 image: ../../assets/works/power-couples-are-matriarchy.jpg
 alt: "Dark turquoise and green abstract painting of two rounded forms"

@@ -1,6 +1,6 @@
 ---
 title: "Leadership is Matriarchy"
-series: thematriarchyisstrong
+series: src/content/series/thematriarchyisstrong.md
 order: 7
 image: ../../assets/works/leadership-is-matriarchy.jpg
 alt: "Abstract painting in ox blood red, deep blue, and mustard yellow with a wax seal"

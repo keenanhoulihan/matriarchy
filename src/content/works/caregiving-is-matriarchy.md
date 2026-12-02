@@ -1,6 +1,6 @@
 ---
 title: "Caregiving is Matriarchy"
-series: thematriarchyisstrong
+series: src/content/series/thematriarchyisstrong.md
 order: 3
 image: ../../assets/works/caregiving-is-matriarchy.jpg
 alt: "Pink and orange mixed-media collage with a family photo, magazine cutouts, a solar system diagram, and a monarch butterfly"

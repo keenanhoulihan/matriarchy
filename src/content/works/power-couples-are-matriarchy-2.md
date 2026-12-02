@@ -1,6 +1,6 @@
 ---
 title: "Power Couples are Matriarchy"
-series: thematriarchyisstrong
+series: src/content/series/thematriarchyisstrong.md
 order: 8
 image: ../../assets/works/power-couples-are-matriarchy-2.jpg
 alt: "Deep ox blood red square canvas with a golden yellow figure"

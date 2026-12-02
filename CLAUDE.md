@@ -5,8 +5,9 @@ Astro site for artist Sara A. Houlihan. `public/CNAME` points to sara-houlihan.c
 The `astro-rebuild` branch is the Astro version. `main` is still the old single-page site served by GitHub Pages, so do not merge the Astro branch into `main` until hosting moves to a host with a build step (planned: Vercel).
 
 ## Commands
-- `npm run dev`: local dev server
-- `npm run build`: build to `dist/`
+- `npm run dev`: Tina + Astro dev server (editor at localhost:4321/admin)
+- `npm run dev:site`: Astro only
+- `npm run build`: builds the Tina admin when `TINA_CLIENT_ID` and `TINA_TOKEN` are set, then Astro. Without them it skips the admin so previews still build.
 
 ## Where content lives
 - `src/content/works/*.md`: one file per artwork. Frontmatter holds title, series, order, image, alt, and optional number, translation, subtitle, colorway, swatch, subject, dims, dedication, detailsComingSoon. The body is the medium/description text.
@@ -20,4 +21,14 @@ The `astro-rebuild` branch is the Astro version. `main` is still the old single-
 - `src/pages/`: index (Welcome), [series], about-the-artist, contact, catalog
 - `src/styles/global.css`: all styles; palette lives in `:root`
 
-Keep Sara's own text verbatim. Planned next: Vercel deploy, then TinaCMS so Sara can edit content herself.
+## Editing (TinaCMS)
+- Schema: `tina/config.ts`. Collections mirror `src/content`. Keep both schemas in sync when adding fields.
+- Work `series` is a Tina reference stored as `src/content/series/<slug>.md`; `content.config.ts` turns it back into the slug.
+- Image paths are stored Astro-style (`../../assets/works/x.jpg`); Tina's `ui.format/parse` converts to `/works/x.jpg` for its media manager (`src/assets`).
+- Tina writes `null` for empty fields, so optional fields in `content.config.ts` use `.nullish()`.
+- No raw HTML in content (Tina's editor drops it). `src/lib/rehype-sara.mjs` maps plain markdown to styles: all-italic paragraph = signature, all-bold paragraph = callout, ALL-CAPS bullet list = spaced capitals (centered if it has a #hashtag item).
+
+## Hosting
+- Vercel project `matriarchy` (team keenan-houlihans-projects) builds every branch. Previews sit behind Vercel Authentication.
+
+Keep Sara's own text verbatim.

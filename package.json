@@ -2,8 +2,9 @@
   "name": "sara-houlihan-site",
   "version": "1.0.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "tinacms dev -c \"astro dev\"",
+    "dev:site": "astro dev",
+    "build": "node scripts/build.mjs",
     "preview": "astro preview"
   },
   "repository": {
@@ -15,8 +16,11 @@
   },
   "homepage": "https://github.com/keenanhoulihan/matriarchy#readme",
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@tinacms/cli": "^4.0.5",
     "astro": "^7.4.14",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "tinacms": "^3.15.2"
   },
   "private": true,
   "type": "module"

@@ -1,6 +1,6 @@
 ---
 title: "Family is Matriarchy"
-series: thematriarchyisstrong
+series: src/content/series/thematriarchyisstrong.md
 order: 1
 image: ../../assets/works/family-is-matriarchy.jpg
 alt: "Mixed-media canvas in periwinkle blue, pink, cream, and purple with a colorized family photograph, puzzle piece, dried flowers, and an upside-down US mail stamp"

@@ -13,27 +13,24 @@ const { Content } = await render(entry);
 const hasStatement = Boolean(entry.body?.trim());
 const works = (await getCollection('works', (w) => w.data.series === entry.id)).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title={entry.data.title}>
-  <section class="page-head">
+<Base title={entry.data.title} description={entry.data.intro}>
+  <section class="page-head show-head">
     <div class="shell">
       <p class="section-label">Series</p>
       <h1 class="page-title">{entry.data.title}</h1>
-      {works.length > 0 && <p class="page-sub">{works.length} works · tap any piece to view it larger</p>}
+      {entry.data.intro && <p class="show-intro">{entry.data.intro}</p>}
+      {works.length > 0 && (
+        <p class="show-meta">
+          <span>{works.length} works</span>
+          {hasStatement && <><span aria-hidden="true">·</span><a href="#statement">Read the artist statement</a></>}
+        </p>
+      )}
     </div>
   </section>
-
-  {hasStatement && (
-    <section class="statement">
-      <div class="shell">
-        <div class="prose reveal"><Content /></div>
-      </div>
-    </section>
-  )}
 
   {works.length > 0 ? (
     <section class="gallery">
       <div class="shell" data-lightbox-group>
-        <p class="section-label">Gallery</p>
         {works.map((w) => <Work work={w} />)}
       </div>
     </section>
@@ -43,6 +40,16 @@ const works = (await getCollection('works', (w) => w.data.series === entry.id)).
         <div class="rule" aria-hidden="true"></div>
         <p>New work from this series is on its way.</p>
         <p class="muted">Check back soon, or <a href="/contact">reach out to Sara</a> to hear more.</p>
+      </div>
+    </section>
+  )}
+
+  {hasStatement && (
+    <section class="statement" id="statement">
+      <div class="shell">
+        <p class="section-label">About the Series</p>
+        <div class="prose reveal"><Content /></div>
+        {works.length > 0 && <p class="back-top"><a href="#top">Back to the work</a></p>}
       </div>
     </section>
   )}

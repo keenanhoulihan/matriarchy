@@ -1,6 +1,6 @@
 ---
 title: "Power 4 is Matriarchy"
-series: thematriarchyisstrong
+series: src/content/series/thematriarchyisstrong.md
 order: 9
 image: ../../assets/works/power-4-is-matriarchy.jpg
 alt: "Four watercolor tourmaline stones in soft pink, mauve, and green in a pink frame"

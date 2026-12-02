@@ -1,5 +1,5 @@
 ---
-title: "Welcome"
+title: Welcome
 ---
 
 Welcome to my creative world.
@@ -12,4 +12,5 @@ I believe art is a conversation. An invitation to remember, reflect, question, a
 
 Welcome. I'm glad you're here.
 
-<p class="signature">Peace and Love,<br>Sara</p>
+*Peace and Love,*\
+*Sara*

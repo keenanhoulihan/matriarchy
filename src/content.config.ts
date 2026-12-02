@@ -7,19 +7,20 @@ const works = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      series: z.string(),
-      order: z.number().default(999),
+      // Tina stores a path like src/content/series/foo.md; pages use the slug.
+      series: z.string().transform((s) => s.replace(/^.*\//, '').replace(/\.md$/, '')),
+      order: z.number().nullish().transform((v) => v ?? 999),
       image: image(),
       alt: z.string(),
-      number: z.string().optional(),
-      translation: z.string().optional(),
-      subtitle: z.string().optional(),
-      colorway: z.string().optional(),
-      swatch: z.string().optional(),
-      subject: z.string().optional(),
-      dims: z.string().optional(),
-      dedication: z.string().optional(),
-      detailsComingSoon: z.boolean().default(false),
+      number: z.string().nullish(),
+      translation: z.string().nullish(),
+      subtitle: z.string().nullish(),
+      colorway: z.string().nullish(),
+      swatch: z.string().nullish(),
+      subject: z.string().nullish(),
+      dims: z.string().nullish(),
+      dedication: z.string().nullish(),
+      detailsComingSoon: z.boolean().nullish().transform((v) => !!v),
     }),
 });
 
@@ -28,6 +29,7 @@ const series = defineCollection({
   schema: z.object({
     title: z.string(),
     navLabel: z.string(),
+    intro: z.string().nullish(),
     order: z.number(),
   }),
 });
@@ -37,12 +39,12 @@ const pages = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      name: z.string().optional(),
-      credentials: z.string().optional(),
-      roles: z.string().optional(),
-      portrait: image().optional(),
-      email: z.string().optional(),
-      linkedin: z.string().optional(),
+      name: z.string().nullish(),
+      credentials: z.string().nullish(),
+      roles: z.string().nullish(),
+      portrait: image().nullish(),
+      email: z.string().nullish(),
+      linkedin: z.string().nullish(),
     }),
 });
 
