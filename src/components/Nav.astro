@@ -1,7 +1,9 @@
 ---
-import { getNavItems } from '../lib/nav';
-const items = await getNavItems();
+import { getNav } from '../lib/nav';
+const { welcome, series, after } = await getNav();
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const inSeries = series.some((s) => s.href === path);
+const cur = (href: string) => (path === href ? 'page' : undefined);
 ---
 <header class="site-nav">
   <div class="bar">
@@ -10,27 +12,66 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       <span class="menu-label">Menu</span>
       <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
     </button>
-  </div>
-  <nav id="nav-links" aria-label="Site">
-    <ul>
-      {items.map((i) => (
-        <li>
-          <a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a>
+    <nav id="nav-links" aria-label="Site">
+      <ul class="nav-list">
+        <li><a href={welcome.href} aria-current={cur(welcome.href)}>{welcome.label}</a></li>
+        <li class:list={['has-drop', { current: inSeries, open: inSeries }]}>
+          <button class="drop-btn" type="button" aria-expanded="false" aria-controls="series-menu">
+            Series <span class="caret" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown" id="series-menu">
+            <p class="drop-label">The Series</p>
+            <ul>
+              {series.map((s) => (
+                <li>
+                  <a href={s.href} aria-current={cur(s.href)}>
+                    <span class="s-name">{s.label}</span>
+                    <span class="s-note">{s.note}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </li>
-      ))}
-    </ul>
-  </nav>
+        {after.map((i) => (
+          <li><a href={i.href} aria-current={cur(i.href)}>{i.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
 </header>
 
 <script>
-  const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
   const header = document.querySelector('.site-nav')!;
-  btn.addEventListener('click', () => {
+  const menuBtn = header.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const drop = header.querySelector<HTMLLIElement>('.has-drop')!;
+  const dropBtn = drop.querySelector<HTMLButtonElement>('.drop-btn')!;
+  const mobile = window.matchMedia('(max-width: 900px)');
+
+  // On desktop the dropdown always starts closed; on mobile it starts open on a series page.
+  const setDrop = (open: boolean) => {
+    drop.classList.toggle('open', open);
+    dropBtn.setAttribute('aria-expanded', String(open));
+  };
+  if (!mobile.matches) setDrop(false);
+  else dropBtn.setAttribute('aria-expanded', String(drop.classList.contains('open')));
+
+  dropBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setDrop(!drop.classList.contains('open'));
+  });
+  document.addEventListener('click', (e) => {
+    if (!mobile.matches && !drop.contains(e.target as Node)) setDrop(false);
+  });
+
+  menuBtn.addEventListener('click', () => {
     const open = header.classList.toggle('open');
-    btn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-expanded', String(open));
     document.documentElement.classList.toggle('nav-open', open);
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && header.classList.contains('open')) btn.click();
+    if (e.key !== 'Escape') return;
+    if (!mobile.matches && drop.classList.contains('open')) { setDrop(false); dropBtn.focus(); }
+    else if (header.classList.contains('open')) menuBtn.click();
   });
 </script>
