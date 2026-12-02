@@ -1,8 +1,6 @@
 # sara-houlihan.com
 
-Astro site for artist Sara A. Houlihan. `public/CNAME` points to sara-houlihan.com.
-
-The `astro-rebuild` branch is the Astro version. `main` is still the old single-page site served by GitHub Pages, so do not merge the Astro branch into `main` until hosting moves to a host with a build step (planned: Vercel).
+Astro site for artist Sara A. Houlihan, live at sara-houlihan.com (Vercel). `main` is production: every push to `main` (including Sara's saves in the Tina editor) redeploys the live site.
 
 ## Commands
 - `npm run dev`: Tina + Astro dev server (editor at localhost:4321/admin)
@@ -29,6 +27,8 @@ The `astro-rebuild` branch is the Astro version. `main` is still the old single-
 - No raw HTML in content (Tina's editor drops it). `src/lib/rehype-sara.mjs` maps plain markdown to styles: all-italic paragraph = signature, all-bold paragraph = callout, ALL-CAPS bullet list = spaced capitals (centered if it has a #hashtag item).
 
 ## Hosting
-- Vercel project `matriarchy` (team keenan-houlihans-projects) builds every branch. Previews sit behind Vercel Authentication.
+- Vercel project `matriarchy` (team keenan-houlihans-projects). `main` deploys to production at sara-houlihan.com (apex redirects to www). Other branches get preview URLs behind Vercel Authentication.
+- DNS is on Cloudflare (DNS only, not proxied): apex A records 216.198.79.1 and 64.29.17.1, `www` CNAME to Vercel.
+- Tina Cloud only indexes branches after it finds `tina/` on `main`. If a new branch shows as unindexed, a whitespace change to `tina/tina-lock.json` on that branch triggers indexing.
 
 Keep Sara's own text verbatim.
