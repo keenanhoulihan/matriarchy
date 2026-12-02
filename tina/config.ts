@@ -144,6 +144,24 @@ export default defineConfig({
         ],
       },
       {
+        name: 'statement',
+        label: 'Artist Statement',
+        path: 'src/content/pages',
+        format: 'md',
+        match: { include: 'statement' },
+        ui: { allowedActions: { create: false, delete: false }, router: () => '/about-the-artist#statement' },
+        fields: [
+          { type: 'string', name: 'title', label: 'Section heading', isTitle: true, required: true },
+          {
+            type: 'rich-text',
+            name: 'body',
+            label: 'Statement',
+            description: `Shown on the About the Artist page, below the bio. ${formattingHelp}`,
+            isBody: true,
+          },
+        ],
+      },
+      {
         name: 'contact',
         label: 'Contact the Artist',
         path: 'src/content/pages',

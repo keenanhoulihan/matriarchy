@@ -5,6 +5,8 @@ import { getEntry, render } from 'astro:content';
 const about = (await getEntry('pages', 'about'))!;
 const { Content } = await render(about);
 const d = about.data;
+const statement = await getEntry('pages', 'statement');
+const Statement = statement && statement.body?.trim() ? (await render(statement)).Content : null;
 ---
 <Base title="About the Artist">
   <section class="page-head">
@@ -30,4 +32,13 @@ const d = about.data;
       </div>
     </div>
   </section>
+
+  {Statement && (
+    <section class="statement" id="statement">
+      <div class="shell">
+        <p class="section-label">{statement!.data.title}</p>
+        <div class="prose reveal"><Statement /></div>
+      </div>
+    </section>
+  )}
 </Base>
